@@ -14,6 +14,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
   const [signupForm, setSignupForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
+  const [authError, setAuthError] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +30,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
 
   const handleLogin = (e) => {
     e.preventDefault();
+    setAuthError('Email/password auth is not configured in this app yet. Use Google sign-in.');
     console.log("Logging in...", loginForm);
     if (onMockLogin) {
       onMockLogin();
@@ -40,6 +42,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
 
   const handleSignup = (e) => {
     e.preventDefault();
+    setAuthError('Email/password sign-up is not configured in this app yet. Use Google sign-in.');
     console.log("Signing up...", signupForm);
     if (onMockLogin) {
       onMockLogin();
@@ -51,6 +54,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
 
   // STEP 2: CREATE THE GOOGLE SIGN-IN HANDLER
   const handleGoogleSignIn = async () => {
+    setAuthError('');
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
@@ -59,6 +63,17 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
       // switching the view to the dashboard upon successful login.
     } catch (error) {
       console.error("Google sign-in error:", error.message);
+      if (error.code === 'auth/popup-blocked') {
+        setAuthError('Google sign-in popup was blocked by the browser. Allow popups for this site and try again.');
+      } else if (error.code === 'auth/popup-closed-by-user') {
+        setAuthError('Google sign-in was closed before completion.');
+      } else if (error.code === 'auth/unauthorized-domain') {
+        setAuthError('This domain is not authorized in Firebase Auth. Add your deployed frontend domain in Firebase Authentication > Settings > Authorized domains.');
+      } else if (error.code === 'auth/operation-not-allowed') {
+        setAuthError('Google sign-in is not enabled in Firebase. Enable Google under Authentication > Sign-in method.');
+      } else {
+        setAuthError(error.message || 'Google sign-in failed. Check Firebase Auth settings and try again.');
+      }
     }
   };
 
@@ -394,6 +409,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
                 Sign In <ChevronRight className="ml-2 h-5 w-5" />
               </button>
             </form>
+            {authError && <p className="mt-4 text-sm text-red-400">{authError}</p>}
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
@@ -460,6 +476,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
                 Create Account <ChevronRight className="ml-2 h-5 w-5" />
               </button>
             </form>
+            {authError && <p className="mt-4 text-sm text-red-400">{authError}</p>}
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">

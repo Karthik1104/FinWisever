@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageCircle, Send, X, Minimize2 } from 'lucide-react';
+import { postJson } from '../api';
 
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,19 +63,7 @@ const Chatbot = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('http://localhost:5000/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ prompt: inputValue }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
+      const data = await postJson('/chat', { prompt: inputValue });
       
       const botMessage = {
         text: data.reply || "I'm sorry, I couldn't generate a response.",
@@ -86,7 +75,7 @@ const Chatbot = () => {
     } catch (error) {
       console.error('Error:', error);
       const errorMessage = {
-        text: "Sorry, I'm having trouble connecting to the server. Please try again later.",
+        text: error.message || "Sorry, I'm having trouble connecting to the server. Please try again later.",
         isBot: true,
         timestamp: new Date()
       };

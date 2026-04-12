@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { supabase } from '../supabase';
+import { postJson } from '../api';
 
 const sampleExpenses = [
   { date: '2024-03-01', category: 'Food', amount: 42 },
@@ -26,7 +27,6 @@ export default function OnboardingPersonalization({ onBack, onComplete, user }) 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  const GEMINI_API_KEY = 'AIzaSyCXEL1dWMAIshF9Aq1AUhA5kFaZikFhvyk';
   const categories = useMemo(
     () => ['Food', 'Entertainment', 'Transportation', 'Shopping', 'Utilities', 'Healthcare', 'Housing', 'Subscriptions'],
     []
@@ -108,32 +108,19 @@ export default function OnboardingPersonalization({ onBack, onComplete, user }) 
       const savedProfile = await saveProfile();
 
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${GEMINI_API_KEY}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `${systemPrompt}\nINPUT:\n${JSON.stringify(payload)}` }] }],
-          }),
+        const data = await postJson('/personalization-rewards', {
+          payload,
+          systemPrompt,
         });
-
-        if (!res.ok) throw new Error('Gemini request failed');
-        const data = await res.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        let parsed = null;
-
-        try {
-          parsed = JSON.parse(raw);
-        } catch {
-          parsed = null;
-        }
+        const parsed = data?.result || null;
 
         const rewards = parsed?.rewards && Array.isArray(parsed.rewards)
           ? parsed.rewards
           : [{ id: 'fallback-1', title: 'Great Start!', points: 200, reason: 'Completed personalization to unlock tailored goals.' }];
 
         onComplete?.(rewards, savedProfile);
-      } catch {
-        setError('Profile saved. Gemini rewards could not be generated right now, so we used a starter reward instead.');
+      } catch (rewardError) {
+        setError(`Profile saved. AI rewards could not be generated right now: ${rewardError.message}. We used a starter reward instead.`);
         onComplete?.(
           [{ id: 'fallback-1', title: 'Great Start!', points: 200, reason: 'Completed personalization to unlock tailored goals.' }],
           savedProfile

@@ -3,6 +3,7 @@ import {
   BarChart, Bar, LineChart, Line, PieChart, Pie, AreaChart, Area,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell
 } from 'recharts';
+import { postJson } from '../api';
 
 // Sample expense data (replace with actual source if needed)
 const expenseData = [
@@ -123,9 +124,6 @@ export default function Insights() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // TEMP: Direct key per user request (do not store in .env for now)
-  const GEMINI_API_KEY = 'AIzaSyCXEL1dWMAIshF9Aq1AUhA5kFaZikFhvyk';
-
   const fallback = useMemo(() => {
     const byCategory = aggregateByCategory(expenseData);
     const byMonth = aggregateByMonth(expenseData);
@@ -187,24 +185,9 @@ export default function Insights() {
 
   useEffect(() => {
     const fetchInsights = async () => {
-      const apiKey = GEMINI_API_KEY;
       try {
-        const prompt = `You are an expert data visualization assistant specialized in personal finance insights. Given the dataset, produce JSON as specified. Dataset: ${JSON.stringify(expenseData)}`;
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-        });
-        if (!response.ok) throw new Error('API request failed');
-        const data = await response.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        let parsed = null;
-        try {
-          parsed = JSON.parse(raw);
-        } catch (e) {
-          parsed = null;
-        }
-        setGeminiResponse(parsed || fallback);
+        const data = await postJson('/insights', { expenseData });
+        setGeminiResponse(data?.result || fallback);
       } catch (err) {
         setError(err.message);
         setGeminiResponse(fallback);
@@ -294,6 +277,7 @@ export default function Insights() {
     <div className="min-h-screen bg-gray-950 text-gray-200">
       <div className="max-w-6xl mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold text-white mb-4">Expense Insights</h1>
+        {error ? <p className="mb-4 text-sm text-amber-300">AI insights unavailable: {error}. Showing fallback insights.</p> : null}
         {insights?.length ? (
           <ul className="list-disc list-inside mb-8 text-gray-300">
             {insights.map((insight, idx) => (

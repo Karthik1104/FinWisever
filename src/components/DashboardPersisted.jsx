@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { supabase } from '../supabase';
+import { postJson } from '../api';
 
 const dailyData = [
   { date: 'Sep 01', income: 2000, expense: 500 },
@@ -116,21 +117,10 @@ function fileToBase64(file) {
 
 async function extractReceiptData(file) {
   const base64Image = await fileToBase64(file);
-  const response = await fetch('http://localhost:5000/scan-receipt', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      imageBase64: base64Image,
-      mimeType: file.type || 'image/jpeg',
-    }),
+  return postJson('/scan-receipt', {
+    imageBase64: base64Image,
+    mimeType: file.type || 'image/jpeg',
   });
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => null);
-    throw new Error(errorData?.error || 'Gemini receipt scan failed.');
-  }
-
-  return response.json();
 }
 
 function AddExpense({ isSaving, onClose, onSubmit }) {
@@ -364,6 +354,7 @@ export default function DashboardPersisted({ user }) {
   const [isSavingTransaction, setIsSavingTransaction] = useState(false);
   const [isQuickScanningReceipt, setIsQuickScanningReceipt] = useState(false);
   const [dbMessage, setDbMessage] = useState('');
+  const [dbMessageType, setDbMessageType] = useState('info');
   const [transactions, setTransactions] = useState([]);
   const quickReceiptInputRef = useRef(null);
 
@@ -373,9 +364,9 @@ export default function DashboardPersisted({ user }) {
   useEffect(() => {
     async function loadTransactions() {
       if (!ownerKey) {
-        setTransactions([]);
-        setIsLoadingTransactions(false);
-        return;
+      setTransactions([]);
+      setIsLoadingTransactions(false);
+      return;
       }
 
       setIsLoadingTransactions(true);
@@ -389,7 +380,8 @@ export default function DashboardPersisted({ user }) {
         .limit(50);
 
       if (error) {
-        setDbMessage(error.message);
+        setDbMessage(`Could not load transactions: ${error.message}`);
+        setDbMessageType('error');
         setTransactions([]);
       } else {
         setTransactions((rows || []).map(normalizeTransaction));
@@ -407,6 +399,7 @@ export default function DashboardPersisted({ user }) {
   const saveTransaction = async (transactionData) => {
     if (!ownerKey) {
       setDbMessage('Please log in before saving transactions.');
+      setDbMessageType('error');
       return false;
     }
 
@@ -430,7 +423,8 @@ export default function DashboardPersisted({ user }) {
       .single();
 
     if (error) {
-      setDbMessage(error.message);
+      setDbMessage(`Could not save transaction: ${error.message}`);
+      setDbMessageType('error');
       setIsSavingTransaction(false);
       return false;
     }
@@ -445,6 +439,7 @@ export default function DashboardPersisted({ user }) {
     if (saved) {
       setShowAddExpense(false);
       setDbMessage('Transaction saved successfully.');
+      setDbMessageType('success');
     }
   };
 
@@ -475,9 +470,11 @@ export default function DashboardPersisted({ user }) {
 
       if (saved) {
         setDbMessage('Receipt scanned and added to your transactions.');
+        setDbMessageType('success');
       }
     } catch (error) {
       setDbMessage(error.message || 'Could not scan and save the receipt.');
+      setDbMessageType('error');
     } finally {
       setIsQuickScanningReceipt(false);
       event.target.value = '';
@@ -516,8 +513,8 @@ export default function DashboardPersisted({ user }) {
             })}
           </p>
           {dbMessage && (
-            <p className="text-sm text-amber-300 mt-3">
-              Supabase message: {dbMessage}
+            <p className={`text-sm mt-3 ${dbMessageType === 'error' ? 'text-red-300' : dbMessageType === 'success' ? 'text-emerald-300' : 'text-amber-300'}`}>
+              {dbMessage}
             </p>
           )}
         </div>

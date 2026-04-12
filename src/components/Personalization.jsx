@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { postJson } from '../api';
 
 // Reuse sample expenses for now; replace with real user data when available
 const sampleExpenses = [
@@ -32,8 +33,6 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  const GEMINI_API_KEY = 'AIzaSyCXEL1dWMAIshF9Aq1AUhA5kFaZikFhvyk';
-
   const categories = useMemo(() => (
     ['Food', 'Entertainment', 'Transportation', 'Shopping', 'Utilities', 'Healthcare', 'Housing', 'Subscriptions']
   ), []);
@@ -63,18 +62,11 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
     const systemPrompt = `You are a finance coach and rewards engine. Given user's personalization answers and expense history, return strict JSON with fields: accomplishments (array of strings), rewards (array of { id, title, points, reason }). Base accomplishments on measurable improvements (e.g., 10% less on category X vs prior month). Keep total points between 100 and 1000.`;
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${GEMINI_API_KEY}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: `${systemPrompt}\nINPUT:\n${JSON.stringify(payload)}` }] }],
-        }),
+      const data = await postJson('/personalization-rewards', {
+        payload,
+        systemPrompt,
       });
-      if (!res.ok) throw new Error('Gemini request failed');
-      const data = await res.json();
-      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      let parsed = null;
-      try { parsed = JSON.parse(raw); } catch (_) { parsed = null; }
+      const parsed = data?.result || null;
 
       const rewards = parsed?.rewards && Array.isArray(parsed.rewards) ? parsed.rewards : [
         { id: 'fallback-1', title: 'Great Start!', points: 200, reason: 'Completed personalization to unlock tailored goals.' }

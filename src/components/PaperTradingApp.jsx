@@ -39,7 +39,7 @@ const PaperTradingApp = () => {
   });
 
   // API configuration
-  const FINNHUB_API_KEY = 'd384d7hr01qlbdj3sbo0d384d7hr01qlbdj3sbog';
+  const FINNHUB_API_KEY = import.meta.env.VITE_FINNHUB_API_KEY;
 
   // Stock symbols
   const stockSymbols = {
