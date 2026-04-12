@@ -32,11 +32,12 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  const GEMINI_API_KEY = 'AIzaSyBlAmW_WeRgVIC0tqL3wIFiViZkcBpdwEM';
+  const GEMINI_API_KEY = 'AIzaSyCXEL1dWMAIshF9Aq1AUhA5kFaZikFhvyk';
 
   const categories = useMemo(() => (
     ['Food', 'Entertainment', 'Transportation', 'Shopping', 'Utilities', 'Healthcare', 'Housing', 'Subscriptions']
   ), []);
+  const getOptionId = (prefix, value) => `${prefix}-${value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
   const handleCheckbox = (cat) => {
     setForm((f) => {
@@ -92,7 +93,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
   return (
     <div className="min-h-screen bg-gray-950 text-gray-200">
       <div className="max-w-3xl mx-auto px-4 py-8">
-        <button onClick={onBack} className="text-blue-400 hover:text-blue-300 mb-6">Back</button>
+        <button id="personalization-back-button" onClick={onBack} className="text-blue-400 hover:text-blue-300 mb-6">Back</button>
         <h1 className="text-3xl font-bold text.white mb-4">Better Personalisation</h1>
         <p className="text-gray-400 mb-6">Quick setup. Mostly choices, a few short answers.</p>
         <form onSubmit={handleSubmit} className="space-y-8 bg-gray-900 border border-gray-800 rounded-xl p-6">
@@ -101,6 +102,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div>
               <label className="block text-sm text-gray-300 mb-2">Primary goal (short)</label>
               <input
+                id="primaryGoal"
                 value={form.primaryGoal}
                 onChange={(e) => setForm({ ...form, primaryGoal: e.target.value })}
                 className="w-full bg-gray-800 text-white rounded-lg border border-gray-700 px-3 py-2"
@@ -111,6 +113,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div>
               <label className="block text-sm text-gray-300 mb-2">Monthly budget (₹)</label>
               <input
+                id="monthlyBudget"
                 type="number"
                 value={form.monthlyBudget}
                 onChange={(e) => setForm({ ...form, monthlyBudget: e.target.value })}
@@ -123,6 +126,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div>
               <label className="block text-sm text-gray-300 mb-2">Emotional trigger</label>
               <select
+                id="emotionalTrigger"
                 value={form.emotionalTrigger}
                 onChange={(e) => setForm({ ...form, emotionalTrigger: e.target.value })}
                 className="w-full bg-gray-800 text-white rounded-lg border border-gray-700 px-3 py-2"
@@ -134,6 +138,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div>
               <label className="block text-sm text-gray-300 mb-2">Financial pain point</label>
               <select
+                id="financialPainPoint"
                 value={form.financialPainPoint}
                 onChange={(e) => setForm({ ...form, financialPainPoint: e.target.value })}
                 className="w-full bg-gray-800 text-white rounded-lg border border-gray-700 px-3 py-2"
@@ -146,8 +151,8 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
               <label className="block text-sm text-gray-300 mb-2">Identity</label>
               <div className="grid grid-cols-3 gap-2 text-gray-300">
                 {['spender', 'saver', 'investor'].map((opt) => (
-                  <label key={opt} className="flex items-center gap-2">
-                    <input type="radio" name="identity" checked={form.identityCheck === opt} onChange={() => setForm({ ...form, identityCheck: opt })} />
+                  <label key={opt} htmlFor={getOptionId('identityCheck', opt)} className="flex items-center gap-2">
+                    <input id={getOptionId('identityCheck', opt)} type="radio" name="identity" checked={form.identityCheck === opt} onChange={() => setForm({ ...form, identityCheck: opt })} />
                     <span className="capitalize">{opt}</span>
                   </label>
                 ))}
@@ -157,8 +162,8 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
               <label className="block text-sm text-gray-300 mb-2">Reward style</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-gray-300">
                 {['xp/levels', 'badges', 'unlocking features', 'squad ranking'].map((opt) => (
-                  <label key={opt} className="flex items-center gap-2">
-                    <input type="radio" name="rewardstyle" checked={form.rewardStyle === opt} onChange={() => setForm({ ...form, rewardStyle: opt })} />
+                  <label key={opt} htmlFor={getOptionId('rewardStyle', opt)} className="flex items-center gap-2">
+                    <input id={getOptionId('rewardStyle', opt)} type="radio" name="rewardstyle" checked={form.rewardStyle === opt} onChange={() => setForm({ ...form, rewardStyle: opt })} />
                     <span className="capitalize">{opt}</span>
                   </label>
                 ))}
@@ -167,6 +172,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div>
               <label className="block text-sm text-gray-300 mb-2">Spending leak category</label>
               <select
+                id="spendingLeakCategory"
                 value={form.spendingLeakCategory}
                 onChange={(e) => setForm({ ...form, spendingLeakCategory: e.target.value })}
                 className="w-full bg-gray-800 text-white rounded-lg border border-gray-700 px-3 py-2"
@@ -179,8 +185,8 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
               <label className="block text-sm text-gray-300 mb-2">Savings check</label>
               <div className="grid grid-cols-3 gap-2 text-gray-300">
                 {['yes', 'no', 'partially'].map((opt) => (
-                  <label key={opt} className="flex items-center gap-2">
-                    <input type="radio" name="savingscheck" checked={form.savingsCheck === opt} onChange={() => setForm({ ...form, savingsCheck: opt })} />
+                  <label key={opt} htmlFor={getOptionId('savingsCheck', opt)} className="flex items-center gap-2">
+                    <input id={getOptionId('savingsCheck', opt)} type="radio" name="savingscheck" checked={form.savingsCheck === opt} onChange={() => setForm({ ...form, savingsCheck: opt })} />
                     <span className="capitalize">{opt}</span>
                   </label>
                 ))}
@@ -190,8 +196,8 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
               <label className="block text-sm text-gray-300 mb-2">Categories to reduce</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {categories.map((c) => (
-                  <label key={c} className="flex items-center gap-2 text-gray-300">
-                    <input type="checkbox" checked={form.categoriesToReduce.includes(c)} onChange={() => handleCheckbox(c)} />
+                  <label key={c} htmlFor={getOptionId('categoriesToReduce', c)} className="flex items-center gap-2 text-gray-300">
+                    <input id={getOptionId('categoriesToReduce', c)} type="checkbox" checked={form.categoriesToReduce.includes(c)} onChange={() => handleCheckbox(c)} />
                     <span>{c}</span>
                   </label>
                 ))}
@@ -200,6 +206,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div>
               <label className="block text-sm text-gray-300 mb-2">Motivation anchor (short)</label>
               <input
+                id="motivationAnchor"
                 value={form.motivationAnchor}
                 onChange={(e) => setForm({ ...form, motivationAnchor: e.target.value })}
                 className="w-full bg-gray-800 text-white rounded-lg border border-gray-700 px-3 py-2"
@@ -209,6 +216,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div>
               <label className="block text-sm text-gray-300 mb-2">Recent proud win (short)</label>
               <input
+                id="proudWin"
                 value={form.proudWin}
                 onChange={(e) => setForm({ ...form, proudWin: e.target.value })}
                 className="w-full bg-gray-800 text-white rounded-lg border border-gray-700 px-3 py-2"
@@ -218,6 +226,7 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
             <div className="sm:col-span-2">
               <label className="block text-sm text-gray-300 mb-2">Next‑month focus (short)</label>
               <input
+                id="nextMonthFocus"
                 value={form.nextMonthFocus}
                 onChange={(e) => setForm({ ...form, nextMonthFocus: e.target.value })}
                 className="w-full bg-gray-800 text-white rounded-lg border border-gray-700 px-3 py-2"
@@ -228,10 +237,10 @@ export default function Personalization({ onBack, onRewardsGenerated }) {
 
           {error && <div className="text-red-400 text-sm">{error}</div>}
           <div className="flex items-center gap-3">
-            <button type="submit" disabled={submitting} className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white">
+            <button id="personalization-submit-button" type="submit" disabled={submitting} className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white">
               {submitting ? 'Submitting…' : 'Submit'}
             </button>
-            <button type="button" onClick={() => onRewardsGenerated?.([{ id: 'quick', title: 'Quick Start', points: 100, reason: 'Started personalisation.' }])} className="px-4 py-2 rounded-lg border border-gray-700 hover:bg-gray-800">
+            <button id="personalization-skip-button" type="button" onClick={() => onRewardsGenerated?.([{ id: 'quick', title: 'Quick Start', points: 100, reason: 'Started personalisation.' }])} className="px-4 py-2 rounded-lg border border-gray-700 hover:bg-gray-800">
               Skip (Demo Reward)
             </button>
           </div>

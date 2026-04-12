@@ -43,6 +43,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
           {/* Left: Logo */}
           <div className="flex justify-start">
             <button
+              id="navbar-logo-home-button"
               onClick={() => onChangeView && onChangeView('home')}
               className="text-2xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 bg-clip-text text-transparent"
               title="Go to Home"
@@ -54,6 +55,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
           {/* Center: Links */}
           <div className="hidden md:flex min-w-0 items-center justify-center space-x-6">
             <button
+              id="navbar-home-button"
               type="button"
               onClick={() => onChangeView && onChangeView('home')}
               className={`cursor-pointer transition-colors ${appView === 'home' ? 'text-white font-medium' : 'text-gray-300 hover:text-white'}`}
@@ -61,14 +63,16 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
               Home
             </button>
             <button
+              id="navbar-dashboard-button"
               type="button"
               onClick={() => onChangeView && onChangeView('dashboard')}
               className={`cursor-pointer transition-colors ${appView === 'dashboard' ? 'text-white font-medium' : 'text-gray-300 hover:text-white'}`}
             >
               Dashboard
             </button>
-            <button type="button" className="cursor-pointer text-gray-300 hover:text-white transition-colors">Transactions</button>
+            <button id="navbar-transactions-button" type="button" className="cursor-pointer text-gray-300 hover:text-white transition-colors">Transactions</button>
             <button
+              id="navbar-social-button"
               type="button"
               onClick={() => onChangeView && onChangeView('squads')}
               className={`cursor-pointer transition-colors ${appView === 'squads' ? 'text-white font-medium' : 'text-gray-300 hover:text-white'}`}
@@ -76,6 +80,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
               Social
             </button>
             <button
+              id="navbar-insights-button"
               type="button"
               onClick={() => onChangeView && onChangeView('insights')}
               className={`cursor-pointer transition-colors ${appView === 'insights' ? 'text-white font-medium' : 'text-gray-300 hover:text-white'}`}
@@ -83,6 +88,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
               Insights
             </button>
             <button
+              id="navbar-papertrading-button"
               type="button"
               onClick={() => onChangeView && onChangeView('papertrading')}
               className={`cursor-pointer transition-colors ${appView === 'papertrading' ? 'text-white font-medium' : 'text-gray-300 hover:text-white'}`}
@@ -90,6 +96,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
               PaperTrading
             </button>
             <button
+              id="navbar-rewards-button"
               type="button"
               onClick={() => onChangeView && onChangeView('rewards')}
               className={`cursor-pointer transition-colors ${appView === 'rewards' ? 'text-white font-medium' : 'text-gray-300 hover:text-white'}`}
@@ -100,13 +107,14 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
 
           {/* Right: Actions */}
           <div className="flex items-center justify-end space-x-4">
-            <button className="p-2 rounded-full hover:bg-gray-800 transition-colors">
+            <button id="navbar-notifications-button" className="p-2 rounded-full hover:bg-gray-800 transition-colors">
               <Bell className="w-5 h-5 text-gray-400"/>
             </button>
             
             {user ? (
               <>
               <button
+                id="navbar-logout-button"
                 onClick={handleLogout}
                 className="hidden md:inline-flex items-center px-3 py-1.5 rounded-md text-sm font-medium text-gray-200 hover:text-white hover:bg-gray-800 border border-gray-700"
                 title="Logout"
@@ -116,6 +124,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
               <div className="relative" ref={dropdownRef}>
                 {/* Profile Icon Button */}
                 <button
+                  id="navbar-profile-menu-button"
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                   className="w-9 h-9 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-white"
                   aria-haspopup="true"
@@ -139,6 +148,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
                       
                       {/* --- ADDED PROFILE LINK --- */}
                       <button
+                        id="navbar-profile-button"
                         onClick={() => {
                           setIsDropdownOpen(false);
                           onChangeView && onChangeView('profile');
@@ -150,6 +160,7 @@ const Navbar = ({ user, appView, onChangeView, onLogout }) => {
                       </button>
                       
                       <button
+                        id="navbar-dropdown-logout-button"
                         onClick={handleLogout}
                         className="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300"
                         role="menuitem"

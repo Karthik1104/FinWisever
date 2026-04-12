@@ -201,6 +201,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-3xl font-bold text-white">Add Transaction</h2>
             <button
+              id="dashboard-modal-close-button"
               onClick={onClose}
               className="p-2 rounded-full text-gray-400 hover:bg-gray-800 transition-colors"
             >
@@ -210,6 +211,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
 
           <div className="flex justify-between items-center mb-6">
             <button
+              id="dashboard-transaction-type-inflow"
               type="button"
               onClick={() => setTransactionType('inflow')}
               className={`flex-1 px-4 py-3 rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2 ${
@@ -221,6 +223,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
             </button>
             <div className="w-4"></div>
             <button
+              id="dashboard-transaction-type-outflow"
               type="button"
               onClick={() => setTransactionType('outflow')}
               className={`flex-1 px-4 py-3 rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2 ${
@@ -241,9 +244,10 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
                     Gemini will extract amount, date, category, and description for you.
                   </p>
                 </div>
-                <label className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors">
+                <label htmlFor="dashboard-receipt-upload" className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors">
                   {isScanningReceipt ? 'Scanning...' : 'Upload Photo'}
                   <input
+                    id="dashboard-receipt-upload"
                     type="file"
                     accept="image/*"
                     onChange={handleReceiptUpload}
@@ -265,6 +269,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
               <div className="relative">
                 <span className="absolute left-4 top-3.5 text-gray-500">Rs</span>
                 <input
+                  id="dashboard-transaction-amount"
                   type="number"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
@@ -283,6 +288,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
                 Category
               </label>
               <select
+                id="dashboard-transaction-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-4 py-3 bg-gray-800 text-white rounded-xl border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
@@ -302,6 +308,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
                 Date & Time
               </label>
               <input
+                id="dashboard-transaction-date"
                 type="datetime-local"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
@@ -315,6 +322,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
                 Description (Optional)
               </label>
               <textarea
+                id="dashboard-transaction-description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full px-4 py-3 bg-gray-800 text-white rounded-xl border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
@@ -325,6 +333,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
 
             <div className="flex space-x-3 pt-4">
               <button
+                id="dashboard-cancel-transaction-button"
                 type="button"
                 onClick={onClose}
                 className="flex-1 px-4 py-3 text-gray-300 bg-gray-800 rounded-xl hover:bg-gray-700 transition-colors font-medium"
@@ -332,6 +341,7 @@ function AddExpense({ isSaving, onClose, onSubmit }) {
                 Cancel
               </button>
               <button
+                id="dashboard-submit-transaction-button"
                 type="submit"
                 disabled={isSaving}
                 className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors font-medium disabled:opacity-60"
@@ -524,6 +534,7 @@ export default function DashboardPersisted({ user }) {
                 </div>
                 <div className="flex space-x-2 bg-gray-800 p-1 rounded-lg">
                   <button
+                    id="dashboard-timeframe-1m-button"
                     onClick={() => handleTimeframeChange('1M', dailyData)}
                     className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                       activeTimeframe === '1M' ? 'bg-gray-700 text-white' : 'text-gray-400 hover:text-white'
@@ -532,6 +543,7 @@ export default function DashboardPersisted({ user }) {
                     1M
                   </button>
                   <button
+                    id="dashboard-timeframe-3m-button"
                     onClick={() => handleTimeframeChange('3M', monthlyData)}
                     className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                       activeTimeframe === '3M' ? 'bg-blue-500/20 text-blue-300' : 'text-gray-400 hover:text-white'
@@ -540,6 +552,7 @@ export default function DashboardPersisted({ user }) {
                     3M
                   </button>
                   <button
+                    id="dashboard-timeframe-6m-button"
                     onClick={() => handleTimeframeChange('6M', sixMonthData)}
                     className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                       activeTimeframe === '6M' ? 'bg-gray-700 text-white' : 'text-gray-400 hover:text-white'
@@ -590,7 +603,7 @@ export default function DashboardPersisted({ user }) {
               <div className="bg-gray-900 rounded-lg p-6 border border-gray-800">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-semibold text-white">Latest Inflow</h3>
-                  <button className="text-blue-400 text-sm font-medium hover:text-blue-300">View More</button>
+                  <button id="dashboard-view-more-inflow-button" className="text-blue-400 text-sm font-medium hover:text-blue-300">View More</button>
                 </div>
                 <div className="space-y-4">
                   {isLoadingTransactions && <p className="text-gray-500">Loading transactions...</p>}
@@ -617,7 +630,7 @@ export default function DashboardPersisted({ user }) {
               <div className="bg-gray-900 rounded-lg p-6 border border-gray-800">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-semibold text-white">Latest Outflow</h3>
-                  <button className="text-blue-400 text-sm font-medium hover:text-blue-300">View More</button>
+                  <button id="dashboard-view-more-outflow-button" className="text-blue-400 text-sm font-medium hover:text-blue-300">View More</button>
                 </div>
                 <div className="space-y-4">
                   {isLoadingTransactions && <p className="text-gray-500">Loading transactions...</p>}
@@ -645,6 +658,7 @@ export default function DashboardPersisted({ user }) {
 
           <aside className="lg:col-span-2 space-y-6">
             <div
+              id="dashboard-open-add-transaction"
               onClick={() => setShowAddExpense(true)}
               className="bg-gray-900 rounded-lg p-6 border-2 border-dashed border-gray-700 hover:border-blue-500 transition-colors cursor-pointer group flex flex-col items-center justify-center text-center h-[525px]"
             >
@@ -657,6 +671,7 @@ export default function DashboardPersisted({ user }) {
 
             <div className="bg-gray-900 rounded-lg p-6 border border-gray-800 flex flex-col items-center justify-center text-center min-h-[190px]">
               <input
+                id="dashboard-quick-receipt-upload"
                 ref={quickReceiptInputRef}
                 type="file"
                 accept="image/*"
@@ -672,6 +687,7 @@ export default function DashboardPersisted({ user }) {
                 Upload a receipt image and add the transaction directly below.
               </p>
               <button
+                id="dashboard-upload-receipt-button"
                 type="button"
                 onClick={() => quickReceiptInputRef.current?.click()}
                 disabled={isQuickScanningReceipt}

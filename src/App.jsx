@@ -13,6 +13,13 @@ import Rewards from './components/Rewards';
 import Insights from './components/Insights';
 import Personalization from './components/OnboardingPersonalization';
 
+const VALID_APP_VIEWS = new Set(['home', 'dashboard', 'papertrading', 'squads', 'profile', 'rewards', 'insights', 'personalization']);
+
+function getViewFromHash() {
+  const hashValue = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+  return VALID_APP_VIEWS.has(hashValue) ? hashValue : null;
+}
+
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -53,6 +60,27 @@ function App() {
     // Cleanup the listener when the component is no longer on the screen
     return () => unsubscribe();
   }, []); // The empty array [] ensures this effect only runs once
+
+  useEffect(() => {
+    const syncAppViewFromHash = () => {
+      const hashView = getViewFromHash();
+      if (hashView && user) {
+        setAppView(hashView);
+      }
+    };
+
+    window.addEventListener('hashchange', syncAppViewFromHash);
+    syncAppViewFromHash();
+
+    return () => window.removeEventListener('hashchange', syncAppViewFromHash);
+  }, [user]);
+
+  useEffect(() => {
+    const nextHash = user ? appView : 'home';
+    if (window.location.hash !== `#${nextHash}`) {
+      window.location.hash = nextHash;
+    }
+  }, [appView, user]);
 
   useEffect(() => {
     const checkProfile = async () => {

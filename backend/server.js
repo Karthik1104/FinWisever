@@ -5,7 +5,7 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "10mb" }));
 
-const GEMINI_API_KEY = "AIzaSyBlAmW_WeRgVIC0tqL3wIFiViZkcBpdwEM";
+const GEMINI_API_KEY = "AIzaSyCXEL1dWMAIshF9Aq1AUhA5kFaZikFhvyk";
 const GEMINI_MODEL = "gemini-2.5-flash";
 
 function parseJsonResponse(rawText) {

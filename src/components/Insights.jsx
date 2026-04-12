@@ -124,7 +124,7 @@ export default function Insights() {
   const [error, setError] = useState(null);
 
   // TEMP: Direct key per user request (do not store in .env for now)
-  const GEMINI_API_KEY = 'AIzaSyBlAmW_WeRgVIC0tqL3wIFiViZkcBpdwEM';
+  const GEMINI_API_KEY = 'AIzaSyCXEL1dWMAIshF9Aq1AUhA5kFaZikFhvyk';
 
   const fallback = useMemo(() => {
     const byCategory = aggregateByCategory(expenseData);

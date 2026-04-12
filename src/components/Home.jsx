@@ -23,6 +23,10 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    window.location.hash = currentView;
+  }, [currentView]);
+
   const handleLogin = (e) => {
     e.preventDefault();
     console.log("Logging in...", loginForm);
@@ -84,15 +88,15 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
                 <a href="#resources" className="text-gray-300 hover:text-white transition-colors">Resources</a>
               </div>
               <div className="hidden md:flex items-center space-x-4">
-                <button onClick={() => setCurrentView('login')} className="text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg">
+                <button id="home-nav-login-button" onClick={() => setCurrentView('login')} className="text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg">
                   Login
                 </button>
-                <button onClick={() => setCurrentView('signup')} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium px-5 py-2 rounded-lg transition-all duration-300">
+                <button id="home-nav-get-started-button" onClick={() => setCurrentView('signup')} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium px-5 py-2 rounded-lg transition-all duration-300">
                   Get Started
                 </button>
               </div>
               <div className="md:hidden">
-                <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white focus:outline-none">
+                <button id="home-mobile-menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white focus:outline-none">
                   {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                 </button>
               </div>
@@ -104,10 +108,10 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
                   <a href="#how-it-works" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white transition-colors text-lg">How It Works</a>
                   <a href="#pricing" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white transition-colors text-lg">Pricing</a>
                   <a href="#resources" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white transition-colors text-lg">Resources</a>
-                  <button onClick={() => { setCurrentView('login'); setIsMenuOpen(false); }} className="text-gray-300 hover:text-white transition-colors text-lg">
+                  <button id="home-mobile-login-button" onClick={() => { setCurrentView('login'); setIsMenuOpen(false); }} className="text-gray-300 hover:text-white transition-colors text-lg">
                     Login
                   </button>
-                  <button onClick={() => { setCurrentView('signup'); setIsMenuOpen(false); }} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium px-5 py-2 rounded-lg transition-all duration-300 text-lg">
+                  <button id="home-mobile-get-started-button" onClick={() => { setCurrentView('signup'); setIsMenuOpen(false); }} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium px-5 py-2 rounded-lg transition-all duration-300 text-lg">
                     Get Started
                   </button>
                 </div>
@@ -124,7 +128,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000 -z-10"></div>
 
             <div className="container mx-auto px-6 text-center">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+              <h1 id="home-hero-heading" className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
                 Unlock Your Financial <br />
                 <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
                   Intelligence.
@@ -134,10 +138,10 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
                 Empowering the next generation to build adaptive financial habits for life. Our clean, modern interface and powerful tools make it easy to manage your money.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button onClick={() => setCurrentView('signup')} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+                <button id="home-hero-get-started-button" onClick={() => setCurrentView('signup')} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
                   Get Started
                 </button>
-                <a href="#features" className="text-gray-300 border border-gray-700 hover:border-blue-500 hover:text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                <a id="home-explore-features-link" href="#features" className="text-gray-300 border border-gray-700 hover:border-blue-500 hover:text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
                   Explore Features
                 </a>
               </div>
@@ -152,7 +156,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
                 <p className="text-lg text-gray-400 mb-6">
                   Visualize your financial universe. Our clean, modern interface makes it easy to understand your money at a glance.
                 </p>
-                <button className="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <button id="home-see-dashboard-button" className="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
                   See It In Action
                 </button>
               </div>
@@ -308,7 +312,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
               <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-10">
                 Join thousands of users who are taking control of their finances with FinWise.
               </p>
-              <button onClick={() => setCurrentView('signup')} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-10 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+              <button id="home-footer-get-started-button" onClick={() => setCurrentView('signup')} className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-10 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
                 Get Started Today
               </button>
             </div>
@@ -363,7 +367,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
       <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4 font-sans">
         <div className="absolute top-0 left-0 -translate-x-1/4 -translate-y-1/4 w-[800px] h-[800px] bg-gradient-to-tr from-blue-900/40 via-purple-900/30 to-pink-900/20 rounded-full blur-3xl opacity-50"></div>
         <div className="relative w-full max-w-md mx-auto">
-          <button onClick={() => setCurrentView('home')} className="flex items-center text-blue-400 hover:text-blue-300 transition-colors duration-200 mb-6">
+          <button id="login-back-home-button" onClick={() => setCurrentView('home')} className="flex items-center text-blue-400 hover:text-blue-300 transition-colors duration-200 mb-6">
             <ArrowLeft className="h-4 w-4 mr-2" /> Back to Home
           </button>
           <div className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-700/50 shadow-lg">
@@ -374,19 +378,19 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
             </div>
             <form onSubmit={handleLogin} className="space-y-6">
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-                <input type="email" name="email" id="email" value={loginForm.email} onChange={handleLoginInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="you@example.com" required />
+                <label htmlFor="login-email" className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                <input type="email" name="email" id="login-email" value={loginForm.email} onChange={handleLoginInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="you@example.com" required />
               </div>
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                <label htmlFor="login-password" className="block text-sm font-medium text-gray-300 mb-2">Password</label>
                 <div className="relative">
-                  <input type={showPassword ? "text" : "password"} name="password" id="password" value={loginForm.password} onChange={handleLoginInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 pr-12 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Enter your password" required />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-400 transition-colors duration-200">
+                  <input type={showPassword ? "text" : "password"} name="password" id="login-password" value={loginForm.password} onChange={handleLoginInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 pr-12 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Enter your password" required />
+                  <button id="login-toggle-password-button" type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-400 transition-colors duration-200">
                     {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
                 </div>
               </div>
-              <button type="submit" className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+              <button id="login-submit-button" type="submit" className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
                 Sign In <ChevronRight className="ml-2 h-5 w-5" />
               </button>
             </form>
@@ -400,13 +404,14 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
               </div>
             </div>
             <button
+              id="login-google-button"
               onClick={handleGoogleSignIn}
               className="w-full flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 shadow-lg">
               Sign in with Google
             </button>
             
             <div className="mt-6 text-center">
-              <p className="text-gray-400">Don't have an account? <button onClick={() => setCurrentView('signup')} className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-semibold">Sign up</button></p>
+              <p className="text-gray-400">Don't have an account? <button id="login-switch-signup-button" onClick={() => setCurrentView('signup')} className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-semibold">Sign up</button></p>
             </div>
           </div>
         </div>
@@ -420,7 +425,7 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
       <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4 py-12 font-sans">
         <div className="absolute top-0 left-0 -translate-x-1/4 -translate-y-1/4 w-[800px] h-[800px] bg-gradient-to-tr from-blue-900/40 via-purple-900/30 to-pink-900/20 rounded-full blur-3xl opacity-50"></div>
         <div className="relative w-full max-w-md mx-auto">
-          <button onClick={() => setCurrentView('home')} className="flex items-center text-blue-400 hover:text-blue-300 transition-colors duration-200 mb-6">
+          <button id="signup-back-home-button" onClick={() => setCurrentView('home')} className="flex items-center text-blue-400 hover:text-blue-300 transition-colors duration-200 mb-6">
             <ArrowLeft className="h-4 w-4 mr-2" /> Back to Home
           </button>
           <div className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 border border-gray-700/50 shadow-lg">
@@ -431,27 +436,27 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
             </div>
             <form onSubmit={handleSignup} className="space-y-4">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
-                <input type="text" name="name" id="name" value={signupForm.name} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Enter your full name" required />
+                <label htmlFor="signup-name" className="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                <input type="text" name="name" id="signup-name" value={signupForm.name} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Enter your full name" required />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-                <input type="email" name="email" id="email" value={signupForm.email} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="you@example.com" required />
+                <label htmlFor="signup-email" className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                <input type="email" name="email" id="signup-email" value={signupForm.email} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="you@example.com" required />
               </div>
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                <label htmlFor="signup-password" className="block text-sm font-medium text-gray-300 mb-2">Password</label>
                 <div className="relative">
-                  <input type={showPassword ? "text" : "password"} name="password" id="password" value={signupForm.password} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 pr-12 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Create a strong password" required />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-400 transition-colors duration-200">
+                  <input type={showPassword ? "text" : "password"} name="password" id="signup-password" value={signupForm.password} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 pr-12 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Create a strong password" required />
+                  <button id="signup-toggle-password-button" type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-400 transition-colors duration-200">
                     {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
                 </div>
               </div>
               <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
-                <input type="password" name="confirmPassword" id="confirmPassword" value={signupForm.confirmPassword} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Confirm your password" required />
+                <label htmlFor="signup-confirm-password" className="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
+                <input type="password" name="confirmPassword" id="signup-confirm-password" value={signupForm.confirmPassword} onChange={handleSignupInputChange} className="w-full bg-gray-800/50 text-white placeholder-gray-500 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200" placeholder="Confirm your password" required />
               </div>
-              <button type="submit" className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 mt-2 shadow-lg flex items-center justify-center">
+              <button id="signup-submit-button" type="submit" className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 mt-2 shadow-lg flex items-center justify-center">
                 Create Account <ChevronRight className="ml-2 h-5 w-5" />
               </button>
             </form>
@@ -465,13 +470,14 @@ const FinzApp = ({ onMockLogin, hideHeader = false }) => {
               </div>
             </div>
             <button
+              id="signup-google-button"
               onClick={handleGoogleSignIn}
               className="w-full flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 shadow-lg">
               Sign up with Google
             </button>
             
             <div className="mt-6 text-center">
-              <p className="text-gray-400">Already have an account? <button onClick={() => setCurrentView('login')} className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-semibold">Sign in</button></p>
+              <p className="text-gray-400">Already have an account? <button id="signup-switch-login-button" onClick={() => setCurrentView('login')} className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-semibold">Sign in</button></p>
             </div>
           </div>
         </div>
